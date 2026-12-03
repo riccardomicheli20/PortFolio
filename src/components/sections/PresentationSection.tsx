@@ -1,11 +1,23 @@
 import { ACCENT, Eyebrow, SectionShell, scrollToSection } from "./ui";
 import { FancyButton } from "./FancyButton";
+import { ProjectButton, ProjectButtonFilter } from "./ProjectButton";
 
 const STATS = [
   { value: "1+", label: "anno di esperienza" },
   { value: "4", label: "percorsi formativi" },
   { value: "14+", label: "tecnologie" },
   { value: "3", label: "lingue straniere" },
+];
+
+const PROJECTS = [
+  { label: "Cuoria 4 Zampe", href: "https://cuoria4zampe.netlify.app" },
+  { label: "Bolita Paintball", href: "https://bolitapaintball.it" },
+  {
+    label: "KPI Ministero Turismo",
+    href: "https://kpi-dev.ministeroturismo.gov.it/login",
+  },
+  { label: "Physiotherapy AI", href: "https://physiotherapyai.netlify.app/" },
+  { label: "Futuro Sara", href: "https://futurosara.netlify.app" },
 ];
 
 export function PresentationSection() {
@@ -73,6 +85,21 @@ export function PresentationSection() {
             alt="Riccardo Micheli"
             className="w-full rounded-[2rem] object-cover"
           />
+        </div>
+      </div>
+
+      {/* Bottom padding leaves room for the glow that trails the buttons' edges. */}
+      <div className="mt-6 pb-12 sm:mt-8">
+        <ProjectButtonFilter />
+        <h3 className="text-sm uppercase tracking-[0.2em] text-white/50">
+          Progetti
+        </h3>
+        <div className="mt-5 flex flex-wrap gap-x-6 gap-y-6">
+          {PROJECTS.map((project) => (
+            <ProjectButton key={project.href} href={project.href}>
+              {project.label}
+            </ProjectButton>
+          ))}
         </div>
       </div>
     </SectionShell>

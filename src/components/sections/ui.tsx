@@ -2,9 +2,17 @@ import type { ReactNode } from "react";
 
 export const ACCENT = "#34bfd0";
 
+// Scroll offset at which each section has just finished sliding in (content at
+// its top). ContentSections recomputes this whenever the layout is measured.
+let sectionTargets: number[] = [];
+
+export function setSectionTargets(targets: number[]) {
+  sectionTargets = targets;
+}
+
 export function scrollToSection(index: number) {
   window.scrollTo({
-    top: (index + 1) * window.innerHeight,
+    top: sectionTargets[index] ?? (index + 1) * window.innerHeight,
     behavior: "smooth",
   });
 }
@@ -27,7 +35,7 @@ export function SectionShell({
   return (
     <section
       id={id}
-      className="relative flex h-screen w-full flex-col justify-start overflow-hidden bg-black px-5 pb-6 pt-14 sm:px-12 sm:pb-6 sm:pt-28 lg:px-24 lg:pt-32"
+      className="relative h-full w-full overflow-hidden bg-black"
     >
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div
@@ -35,15 +43,22 @@ export function SectionShell({
           style={{ background: `${ACCENT}14` }}
         />
       </div>
+      {/* The viewport spans the whole screen; ContentSections slides the content
+          up inside it as part of the page scroll, so the page itself is the only
+          scroller and a section is always read in full before the next one.
+          The top padding lives in the content, so what scrolls away leaves
+          through the top edge of the screen instead of being cut off below it. */}
       <div
-        className="mx-auto max-h-[calc(100vh-80px)] w-full max-w-6xl overflow-y-auto pb-6 sm:max-h-[calc(100vh-136px)] lg:max-h-[calc(100vh-152px)]"
-        style={{
-          WebkitOverflowScrolling: "touch",
-          minHeight: 0,
-          contain: "layout",
-        }}
+        data-scroll-viewport
+        className="scroll-viewport h-full w-full px-5 sm:px-12 lg:px-24"
+        style={{ contain: "layout" }}
       >
-        {children}
+        <div
+          data-scroll-content
+          className="mx-auto flow-root w-full max-w-6xl pb-6 pt-14 will-change-transform sm:pt-28 lg:pt-32"
+        >
+          {children}
+        </div>
       </div>
     </section>
   );

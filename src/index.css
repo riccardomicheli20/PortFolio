@@ -483,3 +483,143 @@ body,
     transform: translateY(0px);
   }
 }
+
+/* Clips a section's content; the page scroll slides the content inside it.
+   `clip` (unlike `hidden`) can never be scrolled by focus or find-in-page,
+   which would knock the content out of sync with the page scroll. */
+.scroll-viewport {
+  overflow: hidden;
+}
+
+@supports (overflow: clip) {
+  .scroll-viewport {
+    overflow-x: visible;
+    overflow-y: clip;
+  }
+}
+
+/* From Uiverse.io by SelfMadeSystem, adapted (teal glow, no page backdrop) */
+.proj-btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 22px;
+  color: #fff;
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: "Inter Tight", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Dark face. Sits above the blurred glow (z -2) so the glow only shows outside. */
+.proj-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0d0d0d;
+  z-index: -1;
+}
+
+.proj-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 50% 50%, #0000 0, #0000 20%, #111111aa 50%),
+    radial-gradient(ellipse 100% 100%, #34bfd0, #34bfd000);
+  background-size:
+    3px 3px,
+    auto auto;
+  transition: 0.3s;
+}
+
+.proj-btn:hover::before,
+.proj-btn:focus-visible::before,
+.proj-btn:active::before {
+  opacity: 0.3;
+}
+
+.proj-text {
+  position: relative;
+  z-index: 1;
+}
+
+.proj-a {
+  pointer-events: none;
+  position: absolute;
+  --w: 2px;
+  --t: -40px;
+  --s: calc(var(--t) * -1);
+  --e: calc(100% + var(--t));
+  --g: #34bfd000, #34bfd033 var(--s), #34bfd0aa var(--s), #34bfd0,
+    #34bfd0aa var(--e), #34bfd033 var(--e), #34bfd000;
+}
+
+.proj-a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  filter: blur(4px) url(#proj-unopaq);
+  z-index: -2;
+}
+
+.proj-a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  filter: blur(10px) url(#proj-unopaq);
+  opacity: 0;
+  z-index: -2;
+  transition: 0.3s;
+}
+
+.proj-btn:hover .proj-a::after,
+.proj-btn:focus-visible .proj-a::after,
+.proj-btn:active .proj-a::after {
+  opacity: 1;
+}
+
+.proj-l {
+  left: -2px;
+}
+
+.proj-r {
+  right: -2px;
+}
+
+.proj-l,
+.proj-r {
+  background: linear-gradient(var(--g));
+  top: var(--t);
+  bottom: var(--t);
+  width: var(--w);
+}
+
+.proj-t {
+  top: -2px;
+}
+
+.proj-b {
+  bottom: -2px;
+}
+
+.proj-t,
+.proj-b {
+  background: linear-gradient(90deg, var(--g));
+  left: var(--t);
+  right: var(--t);
+  height: var(--w);
+}
